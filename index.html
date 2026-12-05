@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellApp – Diagramas do TCC</title>
+<style>
+  html, body { margin: 0; height: 100%; font-family: Arial, Helvetica, sans-serif; background: #fff; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #ccc; background: #f5f5f5; }
+  header strong { margin-right: 8px; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { padding: 6px 12px; border: 1px solid #999; background: #fff; border-radius: 4px; cursor: pointer; font-size: 14px; }
+  button.on { background: #ffeb99; border-color: #333; font-weight: bold; }
+  .tools { margin-left: auto; display: flex; gap: 6px; }
+  #stage { position: absolute; top: 49px; bottom: 0; left: 0; right: 0; overflow: hidden; touch-action: none; cursor: grab; }
+  #stage:active { cursor: grabbing; }
+  #img { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; max-width: none; }
+  .hint { font-size: 12px; color: #555; }
+</style>
+</head>
+<body>
+<header>
+  <strong>CellApp – Diagramas</strong>
+  <nav>
+    <button data-f="casos-de-uso.svg">Casos de uso</button>
+    <button data-f="der-conceitual.svg">DER conceitual</button>
+    <button data-f="der-logico.svg">DER lógico</button>
+  </nav>
+  <span class="hint">Roda do mouse = zoom · arraste = mover</span>
+  <div class="tools">
+    <button id="out" title="Diminuir">−</button><button id="in" title="Aumentar">+</button>
+    <button id="real" title="Tamanho real">100%</button><button id="fit" title="Ajustar à tela">Ajustar</button>
+  </div>
+</header>
+<div id="stage"><img id="img" alt="Diagrama" draggable="false"></div>
+<script src="viewer.js"></script>
+</body>
+</html>
